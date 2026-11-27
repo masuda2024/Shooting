@@ -26,6 +26,18 @@
 
 #include "BaseScene.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
 class Game : public BaseScene
 {
 public:
@@ -220,5 +232,59 @@ private:
 	// フェード
 	Fade* fade_ = nullptr;
 	#pragma endregion
+
+
+
+
+
+
+
+	#pragma region 初期化処理
+
+	void InitializeFade();
+	void InitializeStage();
+	void InitializePlayer();
+	void InitializeEnemies();
+	void InitializeUI();
+	void InitializeEffect();
+	void InitializeSound();
+
+	#pragma endregion
+
+	#pragma region 更新処理
+
+	void UpdateCamera();
+	void UpdateStage();
+	void UpdatePlayer();
+	void UpdateSkill();
+	void UpdateEnemies();
+	void UpdateScore();
+	void UpdateEffects();
+
+	#pragma endregion
+
+	#pragma region フェーズ管理
+
+	void UpdatePhase();
+	void UpdatePlay();
+	void UpdatePose();
+	void UpdateDeath();
+	void UpdateEnemyDeath();
+	void UpdateFadeIn();
+	void UpdateFadeOut();
+	void UpdateFadeOut2();
+	void UpdateFadeOut3();
+
+	#pragma endregion
+
+	#pragma region 描画処理
+
+	void DrawBackground();
+	void DrawModel();
+	void DrawUI();
+	void DrawPauseUI();
+
+	#pragma endregion
+
 
 };
