@@ -105,16 +105,16 @@ void Game::CheckAllCollisions()
 	#pragma region[ プレイヤーの範囲攻撃  <<===>>  敵 ]
 
 
-	AABB2 aabb3, aabb4;
+	AABB aabb3, aabb4;
 	for (AllRound* allRound : allRounds)
 	{
 		for (int i = 0; i < 16; i++)
 		{
-			aabb3 = allRound->GetAABB2(i);
+			aabb3 = allRound->GetAABB(i);
 			for (Enemy* enemies : enemies_)
 			{
-				aabb4 = enemies->GetAABB2();
-				if (IsCollition2(aabb3, aabb4)) 
+				aabb4 = enemies->GetAABB();
+				if (IsCollition(aabb3, aabb4)) 
 				{
 
 					allRound->OnCollition2(enemies);

@@ -113,19 +113,18 @@ KamataEngine::Vector3 AllRound::GetWorldPosition()
 
 #pragma region 衝突判定 [ プレイヤーの範囲攻撃  <<===>>  敵 ]
 
-AABB2 AllRound::GetAABB2(int index) 
+AABB AllRound::GetAABB(int index) 
 {
-	Vector3 worldPos;
+	// 配列の範囲外アクセスを防ぐ
+	assert(index >= 0 && index < kNumParticles);
 
-	worldPos.x = WorldTransforms_[index].matWorld_.m[3][0];
-	worldPos.y = WorldTransforms_[index].matWorld_.m[3][1];
-	worldPos.z = WorldTransforms_[index].matWorld_.m[3][2];
+	// 指定した弾のワールド座標を取得
+	KamataEngine::Vector3 worldPos = WorldTransforms_[index].translation_;
 
-	AABB2 aabb;
+	AABB aabb;
 
-	aabb.min = {worldPos.x - kWidth / 2, worldPos.y - kHeight / 2, worldPos.z - kWidth / 2};
-
-	aabb.max = {worldPos.x + kWidth / 2, worldPos.y + kHeight / 2, worldPos.z + kWidth / 2};
+	aabb.min = {worldPos.x - kWidth / 2.0f, worldPos.y - kHeight / 2.0f, worldPos.z - kWidth / 2.0f};
+	aabb.max = {worldPos.x + kWidth / 2.0f, worldPos.y + kHeight / 2.0f, worldPos.z + kWidth / 2.0f};
 
 	return aabb;
 }
@@ -134,7 +133,7 @@ AABB2 AllRound::GetAABB2(int index)
 void AllRound::OnCollition2(const Enemy* enemy)
 {
 	(void)enemy;
-	isDead_ar_ = true;
+	//isDead_ar_ = true;
 }
 
 #pragma endregion

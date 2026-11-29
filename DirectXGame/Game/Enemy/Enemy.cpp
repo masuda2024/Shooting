@@ -222,18 +222,6 @@ void Enemy::OnCollition(const P_Bullet* playerBullet)
 
 #pragma region 衝突判定 [ プレイヤーの範囲攻撃  <<===>>  敵 ]
 
-AABB2 Enemy::GetAABB2()
-{
-	KamataEngine::Vector3 worldPos = GetWorldPosition();
-
-	AABB2 aabb;
-
-	aabb.min = {worldPos.x - kWidth / 2.0f, worldPos.y - kHeight / 2.0f, worldPos.z - kWidth / 2.0f};
-	aabb.max = {worldPos.x + kWidth / 2.0f, worldPos.y + kHeight / 2.0f, worldPos.z + kWidth / 2.0f};
-
-	return aabb;
-}
-
 // 衝突応答
 void Enemy::OnCollition2(const AllRound* allRound)
 {

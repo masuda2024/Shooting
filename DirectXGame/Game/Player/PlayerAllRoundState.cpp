@@ -7,6 +7,8 @@ void PlayerAllRoundState::Initialize(Player*)
 
 void PlayerAllRoundState::Update(Player* player)
 {
+	// 通常時の移動
+	player->Move();
 	// 範囲攻撃
 	player->Attack2();
 	// タイマー

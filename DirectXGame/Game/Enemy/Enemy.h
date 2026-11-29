@@ -38,8 +38,6 @@ public:
 
 	#pragma region 衝突判定 [ プレイヤーの弾  <<===>>  敵 ]
 
-	// AABBを取得
-	AABB2 GetAABB2();
 	// 衝突応答
 	void OnCollition2(const AllRound* allRound);
 

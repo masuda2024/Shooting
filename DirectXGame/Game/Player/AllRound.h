@@ -32,8 +32,7 @@ public:
 	#pragma region 衝突判定 [ プレイヤーの範囲攻撃  <<===>>  敵 ]
 
 	// AABBを取得
-	AABB2 GetAABB2(int index);
-
+	AABB GetAABB(int index);
 
 	// 衝突応答
 	void OnCollition2(const Enemy* enemy);
