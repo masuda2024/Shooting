@@ -5,6 +5,13 @@
 #define _USE_MATH_DEFINES
 #include<math.h>
 
+/// <summary>
+/// プレイヤーの範囲攻撃を管理するクラス。
+/// 複数のパーティクルを円形に配置し、
+/// 一定時間、周囲に広がる範囲攻撃の演出を行う。
+/// 攻撃の移動、描画、色の変化、存続時間を管理し、
+/// 敵との衝突判定や消滅処理を行う。
+/// </summary>
 
 class Enemy;
 class AllRound

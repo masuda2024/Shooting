@@ -2,6 +2,14 @@
 #include"kamataEngine.h"
 #include "../Base/Fade.h"
 #include "BaseScene.h"
+
+/// <summary>
+/// チュートリアル画面を管理するクラス。
+/// 操作方法やゲームの説明を複数のページに分けて表示する。
+/// ページの切り替えやスキップ、ゲーム開始の操作を管理し、
+/// フェード演出を行って次のシーンへ遷移する。
+/// </summary>
+
 class Tutorial : public BaseScene
 {
 public:

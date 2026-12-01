@@ -2,6 +2,15 @@
 #include"kamataEngine.h"
 #include "../Base/Fade.h"
 #include "BaseScene.h"
+
+/// <summary>
+/// タイトル画面を管理するクラス。
+/// タイトルロゴ、スタートボタン、クレジットなどのUIを表示する。
+/// フェードイン・フェードアウトや画面内の演出を管理し、
+/// チュートリアル画面やゲーム終了への遷移を行う。
+/// </summary>
+
+
 class Title : public BaseScene
 {
 public:

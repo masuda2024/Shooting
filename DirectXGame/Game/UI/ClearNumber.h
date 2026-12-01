@@ -1,5 +1,12 @@
 #pragma once
 #include "KamataEngine.h"
+
+/// <summary>
+/// クリア画面に表示するスコアの数字を管理するクラス。
+/// 数字のテクスチャを使用してスプライトを生成し、
+/// 渡された数値に応じて数字の更新と描画を行う。
+/// </summary>
+
 class ClearNumber 
 {
 public:

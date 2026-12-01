@@ -1,5 +1,12 @@
 #pragma once
 #include "KamataEngine.h"
+
+/// <summary>
+/// ステージの背景表示を管理するクラス。
+/// 背景に使用するテクスチャやスプライトを管理し、
+/// ステージの初期化、更新、描画を行う。
+/// </summary>
+
 class Stage 
 {
 public:

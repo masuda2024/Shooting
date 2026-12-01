@@ -4,6 +4,13 @@
 #include <numbers>
 #include "../Base/MyMath.h"
 
+/// <summary>
+/// 敵キャラクターを管理するクラス。
+/// 敵の生成、位置情報、更新、描画などを管理する。
+/// プレイヤーの通常弾や範囲攻撃との衝突判定を行い、
+/// 被弾時の処理や死亡状態、一定時間経過後の復活処理を管理する。
+/// </summary>
+
 class P_Bullet;
 class AllRound;
 class Enemy 

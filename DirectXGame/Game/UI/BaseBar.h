@@ -1,6 +1,13 @@
 #pragma once
 #include "KamataEngine.h"
 
+/// <summary>
+/// ゲージUIの基底クラス。
+/// HPやスキルなどの数値を視覚的なバーとして表示するための
+/// 共通のテクスチャ、スプライト、サイズ、色などを管理する。
+/// 初期化処理は派生クラスで実装し、更新・描画処理の共通部分を提供する。
+/// </summary>
+
 class BaseBar
 {
 public:

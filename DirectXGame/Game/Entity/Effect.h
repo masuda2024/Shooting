@@ -1,6 +1,13 @@
 #pragma once
 #include "KamataEngine.h"
 
+/// <summary>
+/// エフェクトを管理するクラス。
+/// モデルの生成、位置、回転、サイズ、色などを設定し、
+/// 時間経過によるエフェクトの更新と描画を行う。
+/// また、経過時間によってエフェクトの終了を判定する。
+/// </summary>
+
 class Effect
 {
 public:

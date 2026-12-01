@@ -2,6 +2,11 @@
 #include "KamataEngine.h"
 #include "../Base/MyMath.h"
 
+/// <summary>
+/// プレイヤーが発射する通常弾を管理するクラス。
+/// 弾の生成、移動、描画、速度、寿命などを管理する。
+/// 敵との衝突判定を行い、衝突時の処理や消滅判定を行う。
+/// </summary>
 
 class Enemy;
 class P_Bullet

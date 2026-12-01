@@ -5,6 +5,14 @@
 #include <cassert>
 #include "../Base/MyMath.h"
 #include "math.h"
+
+/// <summary>
+/// ゲームオーバー画面を管理するクラス。
+/// プレイヤーがゲームオーバーになった際の画面表示を行う。
+/// リトライやタイトル画面への遷移操作を管理し、
+/// フェードイン・フェードアウトによる画面演出を行う。
+/// </summary>
+
 class Over : public BaseScene
 {
 public:
