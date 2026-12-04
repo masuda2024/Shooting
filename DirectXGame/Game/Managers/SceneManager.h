@@ -1,7 +1,6 @@
 #pragma once
 #include <memory>
 #include "../Scenes/BaseScene.h"
-
 #include "../Scenes/Title.h"
 #include "../Scenes/Tutorial.h"
 #include "../Scenes/Game.h"
