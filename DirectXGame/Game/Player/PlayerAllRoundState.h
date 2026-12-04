@@ -12,8 +12,19 @@
 class PlayerAllRoundState : public PlayerState
 {
 public:
+
+	/// <summary>
+	/// 範囲攻撃状態に切り替わった際の初期化を行う。
+	/// タイマーをリセットし、範囲攻撃状態を開始する。
+	/// </summary>
+	/// <param name="player">状態を管理するプレイヤー</param>
 	void Initialize(Player* player) override;
 
+	/// <summary>
+	/// 範囲攻撃状態の更新処理を行う。
+	/// タイマーを進め、一定時間経過後に通常状態へ切り替える。
+	/// </summary>
+	/// <param name="player">状態を管理するプレイヤー</param>
 	void Update(Player* player) override;
 
 private:

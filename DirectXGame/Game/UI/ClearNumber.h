@@ -10,16 +10,31 @@
 class ClearNumber 
 {
 public:
-	// デストラクタ
+
+	/// <summary>
+	/// クリア画面のスコア表示クラスのデストラクタ。
+	/// 使用している数字表示用のスプライトを解放する。
+	/// </summary>
 	~ClearNumber();
 
-	// 初期化
+	/// <summary>
+	/// クリア画面のスコア表示を初期化する。
+	/// 数字表示に使用するテクスチャを設定する。
+	/// </summary>
+	/// <param name="textureHandle">スコア表示に使用するテクスチャハンドル</param>
 	void Initialize(uint32_t textureHandle);
 
-	// 更新
+	/// <summary>
+	/// クリア画面に表示するスコアを更新する。
+	/// 渡された数値を各桁に分解し、対応する数字のスプライトを設定する。
+	/// </summary>
+	/// <param name="number">表示するスコア</param>
 	void Update(uint32_t number);
 
-	// 描画
+	/// <summary>
+	/// クリア画面のスコアを描画する。
+	/// 各桁の数字スプライトを描画する。
+	/// </summary>
 	void Draw();
 
 private:

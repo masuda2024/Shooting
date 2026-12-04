@@ -17,17 +17,40 @@ class Over : public BaseScene
 {
 public:
 
-	// 終了フラグ
+	/// <summary>
+	/// ゲームオーバー画面が終了しているか判定する。
+	/// </summary>
+	/// <returns>終了している場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedO() const { return finishedO_; }
-	// リトライ
 	
+	/// <summary>
+	/// リトライ要求があるか判定する。
+	/// </summary>
+	/// <returns>リトライ要求がある場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedO2() const { return finishedO_2; }
 
+	/// <summary>
+	/// ゲームオーバー画面を初期化する。
+	/// カメラ、UI、フェードなどの設定を行う。
+	/// </summary>
 	void Initialize() override;
+	
+	/// <summary>
+	/// ゲームオーバー画面の更新処理を行う。
+	/// リトライやタイトルへの遷移操作、フェードを管理する。
+	/// </summary>
 	void Update() override;
+	
+	/// <summary>
+	/// ゲームオーバー画面を描画する。
+	/// ゲームオーバーの文字や操作案内などのUIを描画する。
+	/// </summary>
 	void Draw() override;
 
-	// デストラクタ
+	/// <summary>
+	/// ゲームオーバー画面のデストラクタ。
+	/// 使用したスプライトやフェードなどのリソースを解放する。
+	/// </summary>
 	~Over();
 	
 private:

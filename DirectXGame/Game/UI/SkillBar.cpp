@@ -5,6 +5,7 @@ using namespace KamataEngine;
 // 初期化
 void SkillBar::Initialize(uint32_t textureHandle)
 {
+	//テクスチャハンドルを保存
 	textureHandle_ = textureHandle;
 
 	// 表示位置

@@ -39,33 +39,70 @@ class Game : public BaseScene
 {
 public:
 
+	/// <summary>
+	/// ゲーム本編を初期化する。
+	/// プレイヤー、敵、ステージ、UI、エフェクトなどを生成する。
+	/// </summary>
 	void Initialize() override;
+	
+	/// <summary>
+	/// ゲーム本編の更新処理を行う。
+	/// 各オブジェクトの更新、衝突判定、スコア管理、
+	/// フェーズ管理などを行う。
+	/// </summary>
 	void Update() override;
+	
+	/// <summary>
+	/// ゲーム本編を描画する。
+	/// 背景、3Dモデル、UI、エフェクトなどを描画する。
+	/// </summary>
 	void Draw() override;
+	
+	/// <summary>
+	/// ゲームクラスのデストラクタ。
+	/// 生成したプレイヤー、敵、エフェクトなどのリソースを解放する。
+	/// </summary>
 	~Game();
 
 	#pragma region ゲームの状態管理
 
-	// 終了フラグ
-	// デス(オーバー)フラグのgetter
+	/// <summary>
+	/// プレイヤーがゲームオーバー状態になったか判定する。
+	/// </summary>
+	/// <returns>ゲームオーバーの場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedGAME() const { return finishedGAME_; } // ゲームオーバー
 
-	// 敵を倒した場合の(クリア)フラグ
+	/// <summary>
+	/// 敵を全滅させてゲームクリア状態になったか判定する。
+	/// </summary>
+	/// <returns>ゲームクリアの場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedGAME2() const { return finishedGAME2_; } ////ゲームクリア
 
-	// タイトルに戻る
+	/// <summary>
+	/// タイトル画面へ戻る要求があるか判定する。
+	/// </summary>
+	/// <returns>タイトルへ戻る場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedGAME3() const { return finishedGAME3_; } ////ゲームクリア
 
 
 	#pragma endregion
 	
-	// エフェクト生成
+	/// <summary>
+	/// 指定した位置にエフェクトを生成する。
+	/// </summary>
+	/// <param name="position">エフェクトの発生位置</param>
 	void EffectBorn(KamataEngine::Vector3 position);
 
-	// 衝突判定
+	/// <summary>
+	/// プレイヤー、通常弾、範囲攻撃、敵の衝突判定を行う。
+	/// 衝突したオブジェクトに応じて衝突応答を実行する。
+	/// </summary>
 	void CheckAllCollisions();
 
-	//スコアを受け取る
+	/// <summary>
+	/// 現在のゲームスコアを取得する。
+	/// </summary>
+	/// <returns>現在のスコア</returns>
 	uint32_t GetScore() const;
 
 private:
@@ -237,48 +274,168 @@ private:
 
 
 	#pragma region 初期化処理
-
+	/// <summary>
+	/// フェード機能を初期化する。
+	/// </summary>
 	void InitializeFade();
+	
+	/// <summary>
+	/// ステージを初期化する。
+	/// 背景モデルやテクスチャなどを設定する。
+	/// </summary>
 	void InitializeStage();
+	
+	/// <summary>
+	/// プレイヤーを初期化する。
+	/// プレイヤーのモデルや初期位置などを設定する。
+	/// </summary>
 	void InitializePlayer();
+	
+	/// <summary>
+	/// 敵キャラクターを初期化する。
+	/// 敵のモデルや配置、生成数などを設定する。
+	/// </summary>
 	void InitializeEnemies();
+	
+	/// <summary>
+	/// ゲーム画面のUIを初期化する。
+	/// 制限時間、スキルゲージ、スコア、ポーズ画面などを設定する。
+	/// </summary>
 	void InitializeUI();
+	
+	/// <summary>
+	/// エフェクトを初期化する。
+	/// エフェクトに使用するモデルなどを設定する。
+	/// </summary>
 	void InitializeEffect();
+	
+	/// <summary>
+	/// ゲーム内で使用する効果音を初期化する。
+	/// </summary>
 	void InitializeSound();
 
 	#pragma endregion
 
 	#pragma region 更新処理
 
+	/// <summary>
+	/// カメラの更新処理を行う。
+	/// 通常カメラとデバッグカメラの切り替えなどを管理する。
+	/// </summary>
 	void UpdateCamera();
+	
+	/// <summary>
+	/// ステージの更新処理を行う。
+	/// </summary>
 	void UpdateStage();
+	
+	/// <summary>
+	/// プレイヤーの更新処理を行う。
+	/// 移動や攻撃などのプレイヤーの行動を管理する。
+	/// </summary>
 	void UpdatePlayer();
+	
+	/// <summary>
+	/// スキルゲージの更新処理を行う。
+	/// スキルの増加や発動状態を管理する。
+	/// </summary>
 	void UpdateSkill();
+	
+	/// <summary>
+	/// 敵キャラクターの更新処理を行う。
+	/// 敵の移動や状態、死亡判定などを管理する。
+	/// </summary>
 	void UpdateEnemies();
+	
+	/// <summary>
+	/// スコアの更新処理を行う。
+	/// 敵を倒した際などのスコア加算を管理する。
+	/// </summary>
 	void UpdateScore();
+	
+	/// <summary>
+	/// エフェクトの更新処理を行う。
+	/// エフェクトの時間経過や終了判定を管理する。
+	/// </summary>
 	void UpdateEffects();
 
 	#pragma endregion
 
 	#pragma region フェーズ管理
 
+	/// <summary>
+	/// 現在のゲームフェーズに応じた更新処理を実行する。
+	/// </summary>
 	void UpdatePhase();
+	
+	/// <summary>
+	/// 通常のゲームプレイ中の更新処理を行う。
+	/// プレイヤーや敵の行動、ゲーム進行を管理する。
+	/// </summary>
 	void UpdatePlay();
+	
+	/// <summary>
+	/// ポーズ中の更新処理を行う。
+	/// ゲームの一時停止や再開などを管理する。
+	/// </summary>
 	void UpdatePose();
+	
+	/// <summary>
+	/// プレイヤー死亡時の更新処理を行う。
+	/// 死亡演出やゲームオーバーへの遷移を管理する。
+	/// </summary>
 	void UpdateDeath();
+	
+	/// <summary>
+	/// 敵全滅時の更新処理を行う。
+	/// クリア演出やゲームクリアへの遷移を管理する。
+	/// </summary>
 	void UpdateEnemyDeath();
+	
+	/// <summary>
+	/// ゲーム開始時のフェードイン処理を行う。
+	/// </summary>
 	void UpdateFadeIn();
+	
+	/// <summary>
+	/// ゲームオーバー時のフェードアウト処理を行う。
+	/// </summary>
 	void UpdateFadeOut();
+	
+	/// <summary>
+	/// ゲームクリア時のフェードアウト処理を行う。
+	/// </summary>
 	void UpdateFadeOut2();
+	
+	/// <summary>
+	/// タイトル画面へ戻る際のフェードアウト処理を行う。
+	/// </summary>
 	void UpdateFadeOut3();
 
 	#pragma endregion
 
 	#pragma region 描画処理
 
+	/// <summary>
+	/// ゲーム画面の背景を描画する。
+	/// </summary>
 	void DrawBackground();
+	
+	/// <summary>
+	/// ゲーム内の3Dモデルを描画する。
+	/// プレイヤー、敵、ステージなどを描画する。
+	/// </summary>
 	void DrawModel();
+	
+	/// <summary>
+	/// ゲーム画面のUIを描画する。
+	/// スコア、制限時間、スキルゲージなどを描画する。
+	/// </summary>
 	void DrawUI();
+	
+	/// <summary>
+	/// ポーズ画面専用のUIを描画する。
+	/// </summary>
 	void DrawPauseUI();
 
 	#pragma endregion

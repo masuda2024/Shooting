@@ -17,12 +17,31 @@ class Enemy;
 class AllRound
 {
 public:
+
+	/// <summary>
+	/// 範囲攻撃を初期化する。
+	/// モデルと発生位置を設定し、パーティクルの配置を行う。
+	/// </summary>
+	/// <param name="model">範囲攻撃に使用するモデル</param>
+	/// <param name="position">範囲攻撃の発生位置</param>
 	void Initialize(KamataEngine::Model* model,  KamataEngine::Vector3 position);
 
+	/// <summary>
+	/// 範囲攻撃の更新処理を行う。
+	/// パーティクルの移動、色の変化、経過時間の管理を行う。
+	/// </summary>
 	void Update();
 
+	/// <summary>
+	/// 範囲攻撃を描画する。
+	/// </summary>
+	/// <param name="camera">描画に使用するカメラ</param>
 	void Draw(const KamataEngine::Camera& camera);
 
+	/// <summary>
+	/// 範囲攻撃が死亡状態か判定する。
+	/// </summary>
+	/// <returns>死亡している場合はtrue、それ以外はfalse</returns>
 	bool IsDead_AR() const { return isDead_ar_; }
 	
 	#pragma region 衝突判定の準備
@@ -30,7 +49,10 @@ public:
 	// 当たり判定サイズ
 	static inline const float kWidth = 0.8f;
 	static inline const float kHeight = 0.8f;
-	// ワールド座標を取得
+	/// <summary>
+	/// 範囲攻撃のワールド座標を取得する。
+	/// </summary>
+	/// <returns>範囲攻撃のワールド座標</returns>
 	KamataEngine::Vector3 GetWorldPosition();
 
     #pragma endregion
@@ -38,10 +60,17 @@ public:
 
 	#pragma region 衝突判定 [ プレイヤーの範囲攻撃  <<===>>  敵 ]
 
-	// AABBを取得
+	/// <summary>
+	/// 指定したパーティクルのAABBを取得する。
+	/// </summary>
+	/// <param name="index">当たり判定を取得するパーティクルの番号</param>
+	/// <returns>指定したパーティクルのAABB</returns>
 	AABB GetAABB(int index);
 
-	// 衝突応答
+	/// <summary>
+	/// 敵との衝突時に範囲攻撃側の衝突応答を行う。
+	/// </summary>
+	/// <param name="enemy">衝突した敵</param>
 	void OnCollition2(const Enemy* enemy);
 	
     #pragma endregion

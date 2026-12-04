@@ -20,14 +20,34 @@ public:
 		kFadeOut, // フェードアウト
 	};
 
-	// getter
+	/// <summary>
+	/// チュートリアル画面が終了しているか判定する。
+	/// </summary>
+	/// <returns>終了している場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedTU() const { return finishedTU_; }
 
+	/// <summary>
+	/// チュートリアル画面を初期化する。
+	/// モデル、カメラ、UI、フェードなどの設定を行う。
+	/// </summary>
 	void Initialize() override;
+	
+	/// <summary>
+	/// チュートリアル画面の更新処理を行う。
+	/// ページ切り替え、スキップ、フェード、シーン遷移を管理する。
+	/// </summary>
 	void Update() override;
+	
+	/// <summary>
+	/// チュートリアル画面を描画する。
+	/// 3Dモデルや各ページのUIを描画する。
+	/// </summary>
 	void Draw() override;
 
-	// デストラクタ
+	/// <summary>
+	/// チュートリアル画面のデストラクタ。
+	/// 使用したスプライトやフェードなどのリソースを解放する。
+	/// </summary>
 	~Tutorial();
 	
 	

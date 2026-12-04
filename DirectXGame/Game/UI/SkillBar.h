@@ -11,5 +11,11 @@
 class SkillBar : public BaseBar
 {
 public:
+
+	/// <summary>
+	/// スキルゲージを初期化する。
+	/// テクスチャを設定し、スキルゲージ表示用のスプライトを生成する。
+	/// </summary>
+	/// <param name="textureHandle">スキルゲージに使用するテクスチャハンドル</param>
 	void Initialize(uint32_t textureHandle) override;
 };

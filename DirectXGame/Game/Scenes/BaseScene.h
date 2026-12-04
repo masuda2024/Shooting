@@ -10,14 +10,28 @@
 class BaseScene 
 {
 public:
+
+	/// <summary>
+	/// シーンの基底クラスのデストラクタ。
+	/// 派生クラスのインスタンスを正しく破棄するための仮想デストラクタ。
+	/// </summary>
 	virtual ~BaseScene() = default;
 	
-	// シーンの初期化
+	/// <summary>
+	/// シーンの初期化処理を行う。
+	/// 派生クラスで各シーンに応じた初期化処理を実装する。
+	/// </summary>
 	virtual void Initialize() = 0;
 
-	// シーンの更新
+	/// <summary>
+	/// シーンの更新処理を行う。
+	/// 派生クラスで各シーンに応じた更新処理を実装する。
+	/// </summary>
 	virtual void Update() = 0;
 
-	// シーンの描画
+	/// <summary>
+	/// シーンの描画処理を行う。
+	/// 派生クラスで各シーンに応じた描画処理を実装する。
+	/// </summary>
 	virtual void Draw() = 0;
 };

@@ -8,47 +8,44 @@
 
 using namespace KamataEngine;
 using namespace MathUtility;
-
+// 範囲攻撃の初期化
 void AllRound::Initialize(Model* model,  KamataEngine::Vector3 position)
 {
-	// NULLポイントチェック
-	//assert(model);
-	
+	// 範囲攻撃に使用するモデルを生成する
 	model_AllRound_ = KamataEngine::Model::CreateFromOBJ("SkyBlue_Ball");
-
+	// 引数で受け取ったモデルを保存する
 	model_ = model;
 
-	// textureHandle_ = textureHandle;
+	// 16個のパーティクルの初期位置と回転を設定する
 	for (KamataEngine::WorldTransform& worldTransform : WorldTransforms_)
 	{
 		worldTransform.translation_ = position;
 		worldTransform.rotation_.y = std::numbers::pi_v<float> / 2.0f;
 	}
 
-	//camera_ = camera;
-	
-	// worldTransform_.Initialize();
-
-	// ワールド変換の初期化
+	// すべてのパーティクルのワールド変換を初期化する
 	for (KamataEngine::WorldTransform& worldTransform : WorldTransforms_)
 	{
 		worldTransform.Initialize();
 		worldTransform.translation_ = position;
 	}
+	// 色変更オブジェクトを初期化する
 	objectColor_.Initialize();
+	// 初期カラーを白色に設定する
 	color_ = {1, 1, 1, 1};
 }
-
+// 範囲攻撃の更新処理
 void AllRound::Update()
 {
-
+	// 各パーティクルのワールド行列を更新する
 	for (KamataEngine::WorldTransform& worldTransform : WorldTransforms_)
 	{
-		// アフィン変換行列
+		// アフィン変換行列を作成する
 		worldTransform.matWorld_ = MakeAffineMatrix(worldTransform.scale_, worldTransform.rotation_, worldTransform.translation_);
-		worldTransform.TransferMatrix(); // プレイヤーの座標の計算
+		// 行列を定数バッファに転送する
+		worldTransform.TransferMatrix();
 	}
-
+	// 16個のパーティクルを円形に広がるように移動させる
 	for (uint32_t i = 0; i < kNumParticles; i++)
 	{
 		// 基本となる速度ベクトル
@@ -64,7 +61,7 @@ void AllRound::Update()
 	}
 	// カウンターを1フレーム分の秒数進める
 	counter_ += 1.0f / 60.0f;
-
+	// 経過時間に応じて透明度を下げる
 	color_.w = std::clamp(1.0f - counter_ / kDuration, 0.0f, 1.0f);
 	// 色変更オブジェクトに色の数値を設定する
 	objectColor_.SetColor(color_);
@@ -82,10 +79,10 @@ void AllRound::Update()
 		return;
 	}
 }
-
+// 範囲攻撃の描画処理
 void AllRound::Draw(const KamataEngine::Camera& camera)
 {
-
+	// 16個すべてのパーティクルを描画する
 	for (KamataEngine::WorldTransform& worldTransform : WorldTransforms_)
 	{
 		model_AllRound_->Draw(worldTransform, camera, &objectColor_);
@@ -97,7 +94,7 @@ void AllRound::Draw(const KamataEngine::Camera& camera)
 		return;
 	}
 }
-
+// 範囲攻撃のワールド座標を取得する
 KamataEngine::Vector3 AllRound::GetWorldPosition()
 {
 	// ワールド座標を入れる変数
@@ -112,7 +109,7 @@ KamataEngine::Vector3 AllRound::GetWorldPosition()
 
 
 #pragma region 衝突判定 [ プレイヤーの範囲攻撃  <<===>>  敵 ]
-
+// 指定したパーティクルのAABBを取得する
 AABB AllRound::GetAABB(int index) 
 {
 	// 配列の範囲外アクセスを防ぐ
@@ -122,8 +119,9 @@ AABB AllRound::GetAABB(int index)
 	KamataEngine::Vector3 worldPos = WorldTransforms_[index].translation_;
 
 	AABB aabb;
-
+	// 中心座標から当たり判定の最小座標を計算する
 	aabb.min = {worldPos.x - kWidth / 2.0f, worldPos.y - kHeight / 2.0f, worldPos.z - kWidth / 2.0f};
+	// 中心座標から当たり判定の最大座標を計算する
 	aabb.max = {worldPos.x + kWidth / 2.0f, worldPos.y + kHeight / 2.0f, worldPos.z + kWidth / 2.0f};
 
 	return aabb;
@@ -132,8 +130,8 @@ AABB AllRound::GetAABB(int index)
 // 弾と敵の衝突応答
 void AllRound::OnCollition2(const Enemy* enemy)
 {
+	// 今回は敵の情報を使用しない
 	(void)enemy;
-	//isDead_ar_ = true;
 }
 
 #pragma endregion

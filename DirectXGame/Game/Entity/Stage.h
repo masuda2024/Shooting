@@ -10,16 +10,28 @@
 class Stage 
 {
 public:
-	// デストラクタ
+
+	/// <summary>
+	/// ステージのデストラクタ。
+	/// 使用しているスプライトなどのリソースを解放する。
+	/// </summary>
 	~Stage();
 
-	// 初期化
+	/// <summary>
+	/// ステージを初期化する。
+	/// テクスチャを設定し、背景用スプライトを生成する。
+	/// </summary>
+	/// <param name="TtextureHandle">背景に使用するテクスチャハンドル</param>
 	void Initialize(uint32_t TtextureHandle);
 
-	// 更新
+	/// <summary>
+	/// ステージの状態を更新する。
+	/// </summary>
 	void Update();
 
-	// 描画
+	/// <summary>
+	/// ステージの背景を描画する。
+	/// </summary>
 	void Draw();
 
 private:

@@ -16,15 +16,36 @@ class AllRound;
 class Enemy 
 {
 public:
+	
+	/// <summary>
+	/// 敵キャラクターを初期化する。
+	/// モデル、カメラ、初期位置を設定する。
+	/// </summary>
+	/// <param name="model">敵に使用するモデル</param>
+	/// <param name="camera">描画に使用するカメラ</param>
+	/// <param name="position">敵の初期位置</param>
 	void Initialize(KamataEngine::Model* model, KamataEngine::Camera* camera, KamataEngine::Vector3& position);
 	
+	/// <summary>
+	/// 敵キャラクターの状態を更新する。
+	/// 移動、死亡状態、復活タイマーなどを管理する。
+	/// </summary>
 	void Update();
 	
+	/// <summary>
+	/// 敵キャラクターを描画する。
+	/// </summary>
 	void Draw();
 	
+	/// <summary>
+	/// 敵キャラクターのデストラクタ。
+	/// </summary>
 	~Enemy();
 	
-	// ワールド座標を取得
+	/// <summary>
+	/// 敵キャラクターのワールド座標を取得する。
+	/// </summary>
+	/// <returns>ワールド座標</returns>
 	KamataEngine::Vector3 GetWorldPosition();
 	const KamataEngine::Vector3& GetPosition() const { return worldTransform_.translation_; }
 
@@ -36,9 +57,16 @@ public:
 
 	#pragma region 衝突判定 [ プレイヤーの弾  <<===>>  敵 ]
 
-	// AABBを取得
+	/// <summary>
+	/// 敵キャラクターのAABBを取得する。
+	/// </summary>
+	/// <returns>敵の当たり判定領域</returns>
 	AABB GetAABB();
-	// 衝突応答
+	
+	/// <summary>
+	/// プレイヤーの通常弾と敵の衝突時の処理を行う。
+	/// </summary>
+	/// <param name="playerBullet">衝突したプレイヤーの弾</param>
 	void OnCollition(const P_Bullet* playerBullet);
 
 	#pragma endregion
@@ -50,7 +78,10 @@ public:
 
     #pragma endregion
 
-	
+	/// <summary>
+	/// 敵が死亡しているか判定する。
+	/// </summary>
+	/// <returns>死亡している場合はtrue、生存している場合はfalse</returns>
 	bool IsE_Dead() const { return E_Dead_; }
 
 

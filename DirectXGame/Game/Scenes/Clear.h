@@ -18,22 +18,46 @@ class Clear : public BaseScene
 {
 public:
 	
-
-	
-	
+	/// <summary>
+	/// ゲームクリア画面が終了しているか判定する。
+	/// </summary>
+	/// <returns>終了している場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedC() const { return finishedC_; }
 
-	// リトライ
-	
+	/// <summary>
+	/// リトライ要求があるか判定する。
+	/// </summary>
+	/// <returns>リトライ要求がある場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedC2() const { return finishedC_2; }
 
+	/// <summary>
+	/// ゲームクリア画面を初期化する。
+	/// カメラ、UI、スコア表示、フェードなどの設定を行う。
+	/// </summary>
 	void Initialize() override;
+	
+	/// <summary>
+	/// ゲームクリア画面の更新処理を行う。
+	/// リトライやタイトルへの遷移操作、フェードを管理する。
+	/// </summary>
 	void Update() override;
+	
+	/// <summary>
+	/// ゲームクリア画面を描画する。
+	/// クリア表示や獲得スコア、操作案内などを描画する。
+	/// </summary>
 	void Draw() override;
 
-	// デストラクタ
+	/// <summary>
+	/// ゲームクリア画面のデストラクタ。
+	/// 使用したスプライトやフェードなどのリソースを解放する。
+	/// </summary>
 	~Clear();
 	
+	/// <summary>
+	/// ゲーム中に獲得したスコアを設定する。
+	/// </summary>
+	/// <param name="score">設定するスコア</param>
 	void SetScore(uint32_t score);
 
 private:

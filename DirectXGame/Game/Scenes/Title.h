@@ -22,17 +22,40 @@ public:
 		kFadeOut, // フェードアウト
 	};
 
-	
+	/// <summary>
+	/// タイトル画面を初期化する。
+	/// カメラ、タイトルロゴ、UI、フェードなどの設定を行う。
+	/// </summary>
 	void Initialize() override;
+	
+	/// <summary>
+	/// タイトル画面の更新処理を行う。
+	/// スタート操作、クレジット表示、UI演出、フェードを管理する。
+	/// </summary>
 	void Update() override;
+	
+	/// <summary>
+	/// タイトル画面を描画する。
+	/// タイトルロゴやスタートボタンなどのUIを描画する。
+	/// </summary>
 	void Draw() override;
-	// デストラクタ
+	
+	/// <summary>
+	/// タイトル画面のデストラクタ。
+	/// 使用したスプライトやフェードなどのリソースを解放する。
+	/// </summary>
 	~Title();
 	
-	// 終了フラグ
+	/// <summary>
+	/// タイトル画面が終了しているか判定する。
+	/// </summary>
+	/// <returns>終了している場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedT() const { return finishedTitle_; }
 	
-	//ゲーム終了フラグ	
+	/// <summary>
+	/// ゲーム全体の終了要求があるか判定する。
+	/// </summary>
+	/// <returns>ゲーム終了要求がある場合はtrue、それ以外はfalse</returns>
 	bool IsFinishedGame() const { return finishedGame_; }
 
 
